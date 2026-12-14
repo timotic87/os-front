@@ -9,7 +9,7 @@ export class JwtDecoderService {
 
   public decodeToken(token: string){
     const base64Url: string = token.split('.')[1];
-    const base64: string = base64Url.replace(/-/g, '+').replace(/_/g, '-');
+    const base64: string = base64Url.replace(/-/g, '+').replace(/_/g, '/');
     const jsonPlayload: string = decodeURIComponent(
       atob(base64)
         .split('').map((c)=>{
